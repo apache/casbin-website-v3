@@ -374,6 +374,10 @@ e = casbin.Enforcer('rbac_example_model.conf', adapter)
 
 Insert an enforcement check in your code immediately before resource access occurs:
 
+<Callout type="info" title="Authorization decisions vs. operation outcomes">
+An enforcement check returns an allow or deny decision for the request. It does not execute the requested operation or prove that the operation succeeded. After an allow decision, your application must perform the operation and record its result separately. If permissions change later, run a new enforcement check before executing another request.
+</Callout>
+
 <Tabs groupId="langs" items={['Go', 'Java', 'Node.js', 'PHP', 'Python', '.NET', 'C++', 'Delphi', 'Rust', 'Lua']} persist>
 <Tab value="Go">
 
